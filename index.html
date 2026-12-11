@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="ZENYA AI — Your AI workspace.">
+  <title>ZENYA AI — Your AI Workspace</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">Z</div>
+        <div class="brand-name">ZENYA<span>AI</span></div>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-view="chat"><span>◈</span> AI Assistant</button>
+      <button class="side-link" id="showHistory"><span>◷</span> Chat history</button>
+      <div class="history-head"><span>RECENT</span><button id="clearHistory" title="Clear history">Clear</button></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="status-dot"></span><div><b>Demo mode</b><small>Responses are simulated</small></div></div>
+        <button class="side-link" id="settingsButton"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="avatar">Z</div><div><b>ZENYA User</b><small>Local workspace</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">☰</button>
+          <div class="crumb">Workspace <span>/</span> <b>AI Assistant</b></div>
+        </div>
+        <div class="top-actions">
+          <div class="mode-pill"><i></i> DEMO MODE</div>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><div class="orb-core">✳</div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div></div>
+          <div class="eyebrow"><span></span> YOUR AI WORKSPACE</div>
+          <h1>Good day. What can<br>we <em>create</em> today?</h1>
+          <p>Ask anything, explore ideas, or build something amazing.<br>ZENYA AI is ready to help you think bigger.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="ช่วยวางแผนเรียนรู้การเขียนเว็บไซต์สำหรับมือใหม่"><span>✦</span><b>Learn something</b><small>Build a learning roadmap</small></button>
+            <button class="suggestion" data-prompt="ช่วยคิดไอเดียโปรเจกต์เว็บไซต์ที่ทำได้ด้วย GitHub Pages"><span>⌘</span><b>Explore ideas</b><small>Find your next big project</small></button>
+            <button class="suggestion" data-prompt="อธิบาย JavaScript asynchronous แบบเข้าใจง่ายพร้อมตัวอย่าง"><span>⌁</span><b>Write & code</b><small>Turn thoughts into code</small></button>
+            <button class="suggestion" data-prompt="ช่วยสรุปวิธีจัดการเวลาและวางแผนงานประจำวัน"><span>◷</span><b>Get organized</b><small>Make your day productive</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Message ZENYA AI..." aria-label="Message ZENYA AI"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <button class="tool-btn" id="modelButton" title="Choose model">◈ <span id="modelLabel">Gemini · Demo</span> <span class="chevron">⌄</span></button>
+              <div class="model-menu hidden" id="modelMenu">
+                <button data-model="gemini">✦ <span><b>Gemini</b><small>Google · Demo simulation</small></span><i>✓</i></button>
+                <button data-model="openai">◎ <span><b>OpenAI</b><small>OpenAI · Demo simulation</small></span><i></i></button>
+              </div>
+            </div>
+            <div class="send-group"><span class="enter-hint">Enter to send</span><button class="send-btn" id="sendButton" aria-label="Send message">↑</button></div>
+          </div>
+        </div>
+        <div class="disclaimer">ZENYA AI Demo can make mistakes. Responses are simulated and are not generated by a live AI model.</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <section class="modal">
+      <div class="modal-head"><div><span class="eyebrow">PREFERENCES</span><h2>Settings</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+      <div class="setting-row"><div><b>AI provider</b><small>Choose which provider the demo simulates.</small></div><select id="providerSelect"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></div>
+      <div class="setting-row"><div><b>Appearance</b><small>Switch between dark and light theme.</small></div><button class="outline-btn" id="modalTheme">Toggle theme</button></div>
+      <div class="setting-row"><div><b>Local data</b><small>Your chats are stored in this browser only.</small></div><button class="outline-btn danger" id="deleteData">Delete all chats</button></div>
+      <div class="settings-info"><b>About Demo mode</b><p>This GitHub Pages edition uses sample responses. It does not connect to OpenAI or Google, and it does not need an API key. To use real AI later, connect a secure backend or use a carefully designed bring-your-own-key setup. Never publish a private API key in this repository.</p></div>
+      <div class="modal-foot"><span>ZENYA AI <b>v1.0.0</b></span><button class="primary-btn" id="doneSettings">Done</button></div>
+    </section>
+  </div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/models.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
